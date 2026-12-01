@@ -198,6 +198,7 @@ class KadermanagerDataUpdateCoordinator(DataUpdateCoordinator):
                         self.hass,
                         DOMAIN,
                         ISSUE_ID_CONNECTION,
+                        config_entry_id=self.config_entry.entry_id if self.config_entry else None,
                         is_fixable=False,
                         severity=ir.IssueSeverity.WARNING,
                         translation_key="connection_error",
