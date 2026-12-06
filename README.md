@@ -34,8 +34,8 @@ The `kadermanager` integration retrieves event and participant information from 
 | **Trade Republic (Zinsen & kostenlose ETF-Sparpläne)** | Kompatibel mit Home Assistant Depot- & Cashflow-Sensoren | [Offizielle Geräte-Seite →](https://fabiseitz.de/go/tr) |
 | **Finanzfluss Copilot Dashboard** | Automatische Konto-, Depot- & Freistellungsauftrag-Synchronisation | [Offizielle Geräte-Seite →](https://fabiseitz.de/go/finanzfluss) |
 
-
 ---
+
 ## Features ✨
 
 - **Smart Dynamic Interval**: Intelligently scales update frequency based on event proximity (e.g. 30min during games, 12h when idle) to maximize data freshness while protecting your IP.
@@ -51,10 +51,13 @@ The `kadermanager` integration retrieves event and participant information from 
 
 > [!TIP]
 > **Smart Dynamic Interval Logic**:
+>
 > - **Active Phase**: During and up to 3h after event start -> **30 min** updates (catches live updates & comments).
 > - **Recap Phase**: 3h to 6h after event start -> **2h** updates.
 > - **Proximity Phase**: Within 24h before event -> **60 min** updates.
 > - **Idle Phase**: Otherwise -> **12h** updates.
+
+<!-- -->
 
 > [!WARNING]
 > **Softbans & Scraping Policy**: Since this integration uses web scraping, it is subject to the website's anti-bot measures. To ensure long-term stability and avoid permanent IP bans, the minimum update interval is generally enforced at **60 minutes** unless using the Smart Interval feature or manual Force Update.
@@ -90,14 +93,17 @@ This integration works as a **Custom Repository** in Home Assistant Marketplace 
 [![Open your Home Assistant instance and start setting up a new integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=kadermanager)
 
 ### Configuration Variables
+
 - **Team Name**: Your subdomain (e.g., `teamname` for `teamname.kadermanager.de`).
 - **Username/Password**: (Optional) Providing credentials allows the integration to log in and fetch non-public events/details.
 - **Additional Settings**: Smart update interval, manual force update, event limits, comment fetching.
 
 ## Sensor Attributes
+
 The data is being refreshed every 60 minutes by default.
 
 ### General attributes
+
 - events:
   - original_date: Displays the Date and Time for the event
   - comments: Displays event specific comments (author, text)
@@ -110,6 +116,7 @@ The data is being refreshed every 60 minutes by default.
   - location: Location of the event
 
 ### Attributes available with public events
+
 If your events are public, the following data can also be fetched:
 
 - events:
@@ -121,7 +128,9 @@ If your events are public, the following data can also be fetched:
 ## Troubleshooting ⚠️
 
 ### Status "Unknown"
+
 If the sensor status shows "Unknown":
+
 1.  **Check Team Name**: Ensure your team name corresponds exactly to the subdomain (e.g., `https://myteam.kadermanager.de` -> `myteam`).
 2.  **Access/Login**: Ensure your "Events" page allows public viewing OR that you have provided valid username/password in the configuration. The integration attempts to log in if credentials are provided.
 3.  **Logs**: Enable debug logging to see what the scraper is receiving.
@@ -161,6 +170,7 @@ automation:
             Date: {{ event.original_date }}
             Participants: {{ event.in_count }}
 ```
+
 </details>
 
 <details>
@@ -194,6 +204,7 @@ automation:
             {% set event = state_attr('sensor.kadermanager_teamname', 'events')[0] %}
             Warning: Only {{ event.in_count }} players for tomorrow's game!
 ```
+
 </details>
 
 <details>
@@ -225,6 +236,7 @@ automation:
             New comment by {{ event.comments[0].author }}:
             {{ event.comments[0].text }}
 ```
+
 </details>
 
 <details>
@@ -251,9 +263,11 @@ automation:
             {% set event = state_attr('sensor.kadermanager_teamname', 'events')[0] %}
             Ready for the game against {{ event.title }} today at {{ event.time }}?
 ```
+
 </details>
 
 ## Bug reporting
+
 Open an issue over at [github issues](https://github.com/FaserF/ha-kadermanager/issues). Please prefer sending over a log with debugging enabled.
 
 To enable debugging enter the following in your configuration.yaml
@@ -267,5 +281,6 @@ logger:
 You can then find the log in the HA settings -> System -> Logs -> Enter "kadermanager" in the search bar -> "Load full logs"
 
 ## Thanks to
+
 Thanks to Kadermanager for their great free software!
 The data is coming from the [kadermanager.de](https://kadermanager.de/) website.
