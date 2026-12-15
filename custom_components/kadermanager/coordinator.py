@@ -13,7 +13,11 @@ from homeassistant import config_entries
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import issue_registry as ir
 from homeassistant.helpers import storage
-from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
+from homeassistant.helpers.update_coordinator import (
+    DataUpdateCoordinator,
+    UpdateFailed,
+    UpdateFailedUnreachable,
+)
 from homeassistant.util import dt as dt_util
 
 from .const import (
@@ -238,7 +242,7 @@ class KadermanagerDataUpdateCoordinator(DataUpdateCoordinator):
                 # Other errors
                 self._consecutive_failures += 1
 
-            raise UpdateFailed(f"Error communicating with API: {err}") from err
+            raise UpdateFailedUnreachable(f"Error communicating with API: {err}") from err
 
     def _update_dynamic_interval(self, data: dict[str, Any]) -> None:
         """Update the update interval dynamically based on upcoming and recent events."""
