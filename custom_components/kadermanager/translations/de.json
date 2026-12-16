@@ -50,6 +50,9 @@
       "cannot_connect": "Verbindung fehlgeschlagen. Überprüfe den Teamnamen.",
       "invalid_auth": "Ungültige Authentifizierung.",
       "privacy_required": "Bitte bestätige den Datenschutzhinweis, um fortzufahren."
+    },
+    "progress": {
+      "connecting": "Verbindung wird hergestellt und Konfiguration wird geprüft..."
     }
   }
 }

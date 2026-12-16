@@ -50,6 +50,9 @@
       "cannot_connect": "Failed to connect. Check Team Name.",
       "invalid_auth": "Invalid authentication.",
       "privacy_required": "Please confirm the data processing notice to continue."
+    },
+    "progress": {
+      "connecting": "Connecting and validating configuration..."
     }
   }
 }
