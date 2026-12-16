@@ -33,6 +33,13 @@
           "update_interval": "Aktualisierungsintervall (Minuten)",
           "dynamic_interval": "Smartes Intervall (Häufige Updates während/nach Events, sonst selten)"
         }
+      },
+      "privacy": {
+        "title": "Datenverarbeitung & Datenschutz",
+        "description": "**{integration_name}** — Transparenz-Übersicht:\n\n- **Verarbeitete Daten:** {data_scope}\n- **Ziel:** {destination}\n- **Aktualisierung:** {frequency}\n- **Lokale Speicherung:** {storage}",
+        "data": {
+          "privacy_accepted": "Ich habe die Datenverarbeitung verstanden und akzeptiere sie"
+        }
       }
     },
     "abort": {
@@ -41,7 +48,8 @@
     "error": {
       "unknown": "Unbekannter Fehler",
       "cannot_connect": "Verbindung fehlgeschlagen. Überprüfe den Teamnamen.",
-      "invalid_auth": "Ungültige Authentifizierung."
+      "invalid_auth": "Ungültige Authentifizierung.",
+      "privacy_required": "Bitte bestätige den Datenschutzhinweis, um fortzufahren."
     }
   }
 }

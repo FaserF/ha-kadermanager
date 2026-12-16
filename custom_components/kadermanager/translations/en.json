@@ -33,6 +33,13 @@
           "update_interval": "Update Interval (minutes)",
           "dynamic_interval": "Smart dynamic interval (Frequent updates during/after events, otherwise rare)"
         }
+      },
+      "privacy": {
+        "title": "Data Processing & Privacy",
+        "description": "**{integration_name}** — Transparency Summary:\n\n- **Data processed:** {data_scope}\n- **Destination:** {destination}\n- **Update frequency:** {frequency}\n- **Local storage:** {storage}",
+        "data": {
+          "privacy_accepted": "I understand and accept this data processing"
+        }
       }
     },
     "abort": {
@@ -41,7 +48,8 @@
     "error": {
       "unknown": "Unknown Error",
       "cannot_connect": "Failed to connect. Check Team Name.",
-      "invalid_auth": "Invalid authentication."
+      "invalid_auth": "Invalid authentication.",
+      "privacy_required": "Please confirm the data processing notice to continue."
     }
   }
 }

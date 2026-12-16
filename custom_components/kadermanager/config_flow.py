@@ -9,6 +9,7 @@ from homeassistant import config_entries
 from homeassistant.config_entries import ConfigFlowResult
 from homeassistant.core import callback
 
+from .config_flow_base import BaseConfigFlow, BaseOptionsFlow
 from .const import (
     CONF_DYNAMIC_INTERVAL,
     CONF_EVENT_LIMIT,
@@ -26,7 +27,7 @@ from .coordinator import CannotConnect, InvalidAuth, validate_input
 _LOGGER = logging.getLogger(__name__)
 
 
-class OptionsFlowHandler(config_entries.OptionsFlow):
+class OptionsFlowHandler(BaseOptionsFlow):
     def __init__(self, config_entry: config_entries.ConfigEntry) -> None:
         """Initialize options flow."""
         self._config_entry = config_entry
@@ -100,7 +101,7 @@ class OptionsFlowHandler(config_entries.OptionsFlow):
         )
 
 
-class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):  # type: ignore
+class ConfigFlow(BaseConfigFlow, domain=DOMAIN):  # type: ignore
     """Handle a config flow"""
 
     VERSION = 2
@@ -115,7 +116,7 @@ class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):  # type: ignore
 
             try:
                 await validate_input(self.hass, user_input)
-                return self.async_create_entry(
+                return await self.async_finish_with_privacy(
                     title=user_input[CONF_TEAM_NAME], data=user_input
                 )
 
