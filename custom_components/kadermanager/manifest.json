@@ -22,7 +22,8 @@
   "issue_tracker": "https://github.com/faserf/ha-kadermanager/issues",
   "quality_scale": "platinum",
   "requirements": [
-    "beautifulsoup4>=4.15.0"
+    "beautifulsoup4>=4.15.0",
+    "faserf-ha-templates@https://github.com/FaserF/repo-template/releases/download/v2.4.0/faserf_ha_templates-2.4.0-py3-none-any.whl"
   ],
   "version": "1.6.2-dev0"
 }
