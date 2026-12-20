@@ -48,20 +48,6 @@ The `kadermanager` integration retrieves event and participant information from 
 
 ---
 
-## ❤️ Support This Project
-
-> I maintain this integration in my **free time alongside my regular job** — bug hunting, new features, and testing on real hardware. Test devices cost money, and every donation helps me stay independent and free up more time for open-source work.
->
-> Donations are completely voluntary — but the more support I receive, the less I depend on other income sources and the more time I can realistically invest into these GitHub projects. 💪
-
-<div align="center">
-
-[![GitHub Sponsors](https://img.shields.io/badge/Sponsor%20on-GitHub-%23EA4AAA?style=for-the-badge&logo=github-sponsors&logoColor=white)](https://github.com/sponsors/FaserF)&nbsp;&nbsp;
-
-</div>
-
----
-
 ## 🔌 Recommended Hardware & Ecosystem Links
 
 | Device / Service | Integration Use Case | Link |
@@ -98,32 +84,11 @@ The `kadermanager` integration retrieves event and participant information from 
 > **Softbans & Scraping Policy**: Since this integration uses web scraping, it is subject to the website's anti-bot measures. To ensure long-term stability and avoid permanent IP bans, the minimum update interval is generally enforced at **60 minutes** unless using the Smart Interval feature or manual Force Update.
 
 <!-- ha-marketplace:exclude-start -->
-## Installation 🛠️
-
-### 1. Using Home Assistant Marketplace (fka HACS) (Recommended)
-
-This integration works as a **Custom Repository** in Home Assistant Marketplace (fka HACS).
-
-1.  Open Home Assistant Marketplace (fka HACS).
-2.  Add Custom Repository: `https://github.com/FaserF/ha-kadermanager` (Category: Integration).
-3.  Click **Download**.
-4.  Restart Home Assistant.
-
-
-### 2. Manual Installation
-
-1.  Download the latest [Release](https://github.com/FaserF/ha-kadermanager/releases/latest).
-2.  Extract the ZIP file.
-3.  Copy the `kadermanager` folder to `<config>/custom_components/`.
-4.  Restart Home Assistant.
-<!-- ha-marketplace:exclude-end -->
-
 ## Configuration ⚙️
 
 1.  Go to **Settings** -> **Devices & Services**.
 2.  Click **Add Integration**.
 3.  Search for "Kadermanager".
-
 
 ### Configuration Variables
 
@@ -347,7 +312,7 @@ The data is coming from the [kadermanager.de](https://kadermanager.de/) website.
 
 </div>
 
-More sponsorship options: [https://fabiseitz.de/sponsor.html](https://fabiseitz.de/sponsor.html)
+More sponsorship options: [https://github.com/sponsors/FaserF](https://github.com/sponsors/FaserF)
 <!-- readme:support-end -->
 
 <!-- readme:footer-start -->
