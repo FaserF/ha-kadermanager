@@ -36,23 +36,35 @@
       },
       "privacy": {
         "title": "Data Processing & Privacy",
-        "description": "**{integration_name}** — Transparency Summary:\n\n- **Data processed:** {data_scope}\n- **Destination:** {destination}\n- **Update frequency:** {frequency}\n- **Local storage:** {storage}",
+        "description": "**{integration_name}** — Transparency Summary:\n\n- **Data processed:** {data_scope}\n- **External APIs / Data sources:** {external_apis}\n- **Destination:** {destination}\n- **Update frequency:** {frequency}\n- **Local storage:** {storage}",
         "data": {
           "privacy_accepted": "I understand and accept this data processing"
         }
       }
     },
     "abort": {
-      "already_configured": "This Kadermanager is already configured"
+      "already_configured": "This Kadermanager is already configured",
+      "reauth_successful": "Re-authentication succeeded.",
+      "reconfigure_successful": "Configuration updated successfully.",
+      "single_instance_allowed": "Only a single instance is supported.",
+      "unknown": "Unexpected error occurred."
     },
     "error": {
       "unknown": "Unknown Error",
       "cannot_connect": "Failed to connect. Check Team Name.",
       "invalid_auth": "Invalid authentication.",
-      "privacy_required": "Please confirm the data processing notice to continue."
+      "privacy_required": "Please confirm the data processing notice to continue.",
+      "timeout": "Connection timed out. Please try again.",
+      "invalid_url": "Invalid URL format.",
+      "no_results": "No matching results found. Please adjust your search."
     },
     "progress": {
-      "connecting": "Connecting and validating configuration..."
+      "connecting": "Connecting and validating configuration...",
+      "discovering": "Searching for local services and devices...",
+      "searching": "Searching available entries...",
+      "validating": "Validating credentials and fetching metadata...",
+      "authenticating": "Authenticating with service...",
+      "loading": "Loading options and service capabilities..."
     }
   }
 }
