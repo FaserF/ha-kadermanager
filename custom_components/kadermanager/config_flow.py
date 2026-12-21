@@ -9,7 +9,23 @@ from homeassistant import config_entries
 from homeassistant.config_entries import ConfigFlowResult
 from homeassistant.core import callback
 
-from .config_flow_base import BaseConfigFlow, BaseOptionsFlow
+import re
+from .config_flow_base import (
+    BaseConfigFlow,
+    BaseOptionsFlow,
+    build_boolean_selector,
+    build_number_selector,
+    build_password_selector,
+)
+
+_KM_URL_RE = re.compile(r"kadermanager\.de/([a-zA-Z0-9_-]+)", re.I)
+
+
+def _parse_team_input(raw: str) -> str:
+    val = str(raw or "").strip()
+    if m := _KM_URL_RE.search(val):
+        return m.group(1)
+    return val
 from .const import (
     CONF_DYNAMIC_INTERVAL,
     CONF_EVENT_LIMIT,
@@ -111,6 +127,7 @@ class ConfigFlow(BaseConfigFlow, domain=DOMAIN):  # type: ignore
         errors = {}
 
         if user_input is not None:
+            user_input[CONF_TEAM_NAME] = _parse_team_input(user_input[CONF_TEAM_NAME])
             await self.async_set_unique_id(user_input[CONF_TEAM_NAME])
             self._abort_if_unique_id_configured()
 
@@ -132,16 +149,12 @@ class ConfigFlow(BaseConfigFlow, domain=DOMAIN):  # type: ignore
             {
                 vol.Required(CONF_TEAM_NAME): str,
                 vol.Optional(CONF_USERNAME): str,
-                vol.Optional(CONF_PASSWORD): str,
-                vol.Required(CONF_UPDATE_INTERVAL, default=60): vol.All(
-                    vol.Coerce(int), vol.Range(min=60, max=1440)
-                ),
-                vol.Required(CONF_EVENT_LIMIT, default=3): vol.All(
-                    vol.Coerce(int), vol.Range(min=1, max=10)
-                ),
-                vol.Required(CONF_FETCH_PLAYER_INFO, default=True): bool,
-                vol.Required(CONF_FETCH_COMMENTS, default=True): bool,
-                vol.Optional(CONF_DYNAMIC_INTERVAL, default=False): bool,
+                vol.Optional(CONF_PASSWORD): build_password_selector(),
+                vol.Required(CONF_UPDATE_INTERVAL, default=60): build_number_selector(60, 1440, step=15, unit="min"),
+                vol.Required(CONF_EVENT_LIMIT, default=3): build_number_selector(1, 10),
+                vol.Required(CONF_FETCH_PLAYER_INFO, default=True): build_boolean_selector(),
+                vol.Required(CONF_FETCH_COMMENTS, default=True): build_boolean_selector(),
+                vol.Optional(CONF_DYNAMIC_INTERVAL, default=False): build_boolean_selector(),
             },
         )
 
