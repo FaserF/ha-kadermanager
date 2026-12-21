@@ -4,6 +4,7 @@ ha_integration:
   categories:
   - productivity_information.calendars_todos
   - health_wellbeing
+  min_ha_version: 2026.11.0
 profile: full
 openhands:
   enabled: true
@@ -22,7 +23,6 @@ permissions:
   - resolve
   - autofix
   - pause
-  min_ha_version: 2026.11.0
 deprecated: false
 pages:
   enabled: true
@@ -42,3 +42,7 @@ readme:
   quick_links: true
   show_support: true
   show_agent_commands: true
+frontend:
+  mode: package
+keep_local_workflows:
+- weekly_check.yaml
