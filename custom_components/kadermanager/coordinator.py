@@ -17,8 +17,14 @@ from homeassistant.helpers import storage
 from homeassistant.helpers.update_coordinator import (
     DataUpdateCoordinator,
     UpdateFailed,
-    UpdateFailedUnreachable,
 )
+
+try:
+    from homeassistant.helpers.update_coordinator import (  # type: ignore[attr-defined]
+        UpdateFailedUnreachable,
+    )
+except ImportError:
+    UpdateFailedUnreachable = UpdateFailed  # type: ignore[misc, assignment]
 from homeassistant.util import dt as dt_util
 
 from .const import (
