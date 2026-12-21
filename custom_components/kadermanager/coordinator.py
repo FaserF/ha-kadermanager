@@ -161,7 +161,7 @@ class KadermanagerDataUpdateCoordinator(DataUpdateCoordinator):
             update_interval=update_interval,
         )
 
-    async def _async_update_data(self):
+    async def _async_update_data(self) -> Any:
         """Fetch data from API endpoint."""
         # Check if we should skip this update due to active back-off
         # Bypass if it's a forced update from the UI
@@ -446,7 +446,7 @@ class KadermanagerDataUpdateCoordinator(DataUpdateCoordinator):
             if detail_tasks:
                 semaphore = asyncio.Semaphore(1)
 
-                async def sem_task(task):
+                async def sem_task(task: Any) -> None:
                     async with semaphore:
                         await task
                         await asyncio.sleep(random.uniform(3.0, 8.0))
@@ -561,7 +561,7 @@ class KadermanagerDataUpdateCoordinator(DataUpdateCoordinator):
             # and use random delays to simulate human behavior.
             semaphore = asyncio.Semaphore(1)
 
-            async def sem_task(task):
+            async def sem_task(task: Any) -> None:
                 async with semaphore:
                     await task
                     await asyncio.sleep(
@@ -660,12 +660,12 @@ class KadermanagerDataUpdateCoordinator(DataUpdateCoordinator):
                         counts[f"{title}_{date_key}"] = int(count_match.group(1))
         return counts
 
-    async def async_close(self):
+    async def async_close(self) -> None:
         """Close the session."""
         if self._session and not self._session.closed:
             await self._session.close()
 
-    async def async_load_cache(self):
+    async def async_load_cache(self) -> None:
         """Load cached data from storage."""
         cache = await self.store.async_load()
         if cache:
@@ -780,7 +780,7 @@ class KadermanagerDataUpdateCoordinator(DataUpdateCoordinator):
             _LOGGER.error("Failed to fetch %s: %s", url, e)
             return None
 
-    async def _async_fetch_event_details(self, event: dict[str, Any], url: str):
+    async def _async_fetch_event_details(self, event: dict[str, Any], url: str) -> None:
         """Fetch and parse players/comments for a specific event."""
         html = await self._async_get_url(url)
         if not html:

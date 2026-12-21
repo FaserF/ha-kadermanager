@@ -1,4 +1,5 @@
 import logging
+from typing import Any
 
 from homeassistant import config_entries, core
 
@@ -11,7 +12,7 @@ _LOGGER = logging.getLogger(__name__)
 
 async def async_setup_entry(
     hass: core.HomeAssistant, entry: config_entries.ConfigEntry
-):
+) -> Any:
     """Set up platform from a ConfigEntry."""
     hass.data.setdefault(DOMAIN, {})
 
@@ -39,14 +40,14 @@ async def async_setup_entry(
 
 async def async_update_options(
     hass: core.HomeAssistant, entry: config_entries.ConfigEntry
-):
+) -> None:
     """Update options."""
     await hass.config_entries.async_reload(entry.entry_id)
 
 
 async def async_unload_entry(
     hass: core.HomeAssistant, entry: config_entries.ConfigEntry
-):
+) -> Any:
     """Unload a config entry."""
     coordinator: KadermanagerDataUpdateCoordinator = hass.data[DOMAIN][entry.entry_id]
     await coordinator.async_close()

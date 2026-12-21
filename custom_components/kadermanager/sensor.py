@@ -1,5 +1,5 @@
 import logging
-from typing import cast
+from typing import Any, cast
 
 from homeassistant import config_entries
 from homeassistant.components.sensor import SensorEntity
@@ -17,7 +17,7 @@ async def async_setup_entry(
     hass: HomeAssistant,
     entry: config_entries.ConfigEntry,
     async_add_entities: AddEntitiesCallback,
-):
+) -> None:
     """Setup sensors from a config entry created in the integrations UI."""
     coordinator: KadermanagerDataUpdateCoordinator = hass.data[DOMAIN][entry.entry_id]
     async_add_entities([KadermanagerSensor(coordinator, entry)])
@@ -37,7 +37,7 @@ class KadermanagerSensor(CoordinatorEntity, SensorEntity):
         self._entry_id = entry.entry_id
 
     @property
-    def name(self):
+    def name(self) -> Any:
         return self._name
 
     @property
@@ -45,7 +45,7 @@ class KadermanagerSensor(CoordinatorEntity, SensorEntity):
         return f"{self._entry_id}_sensor"
 
     @property
-    def icon(self):
+    def icon(self) -> Any:
         return "mdi:volleyball"
 
     @property
@@ -65,7 +65,7 @@ class KadermanagerSensor(CoordinatorEntity, SensorEntity):
         return events[0]["original_date"]
 
     @property
-    def extra_state_attributes(self):
+    def extra_state_attributes(self) -> Any:
         coordinator: KadermanagerDataUpdateCoordinator = cast(
             KadermanagerDataUpdateCoordinator, self.coordinator
         )
@@ -90,13 +90,13 @@ class KadermanagerSensor(CoordinatorEntity, SensorEntity):
         return self.coordinator.last_update_success
 
     @property
-    def attribution(self):
+    def attribution(self) -> Any:
         from .const import ATTRIBUTION
 
         return ATTRIBUTION
 
     @property
-    def device_info(self):
+    def device_info(self) -> Any:
         """Return device information about this entity."""
         return {
             "identifiers": {(DOMAIN, self.teamname)},

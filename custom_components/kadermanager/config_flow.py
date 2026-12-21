@@ -106,7 +106,7 @@ class ConfigFlow(BaseConfigFlow, domain=DOMAIN):  # type: ignore
 
     VERSION = 2
 
-    async def async_step_user(self, user_input=None):
+    async def async_step_user(self, user_input: Any = None) -> Any:
         """Handle the initial step."""
         errors = {}
 

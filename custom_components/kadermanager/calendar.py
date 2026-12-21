@@ -1,5 +1,6 @@
 import logging
 from datetime import date, datetime, timedelta
+from typing import Any
 
 from homeassistant.components.calendar import CalendarEntity, CalendarEvent
 from homeassistant.config_entries import ConfigEntry
@@ -46,13 +47,13 @@ class KadermanagerCalendar(CoordinatorEntity, CalendarEntity):
         return self._unique_id
 
     @property
-    def attribution(self):
+    def attribution(self) -> Any:
         from .const import ATTRIBUTION
 
         return ATTRIBUTION
 
     @property
-    def device_info(self):
+    def device_info(self) -> Any:
         """Return device information about this entity."""
         return {
             "identifiers": {(DOMAIN, self.teamname)},
@@ -142,7 +143,7 @@ class KadermanagerCalendar(CoordinatorEntity, CalendarEntity):
             return None
 
 
-def convert_to_datetime(val):
+def convert_to_datetime(val: Any) -> Any:
     """Helper to ensure comparison works for date and datetime."""
     if isinstance(val, datetime):
         if val.tzinfo is None:
