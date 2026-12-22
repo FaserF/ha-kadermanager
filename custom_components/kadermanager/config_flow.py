@@ -5,14 +5,17 @@ try:
     import probatio as vol
 except ImportError:
     import voluptuous as vol  # type: ignore[no-redef]
+import re
+
 from homeassistant import config_entries
 from homeassistant.config_entries import ConfigFlowResult
 from homeassistant.core import callback
 
-import re
 from .config_flow_base import (
     BaseConfigFlow,
     BaseOptionsFlow,
+)
+from .config_flow_helpers import (
     build_boolean_selector,
     build_number_selector,
     build_password_selector,
@@ -26,7 +29,9 @@ def _parse_team_input(raw: str) -> str:
     if m := _KM_URL_RE.search(val):
         return m.group(1)
     return val
-from .const import (
+
+
+from .const import (  # noqa: E402
     CONF_DYNAMIC_INTERVAL,
     CONF_EVENT_LIMIT,
     CONF_FETCH_COMMENTS,
@@ -38,7 +43,7 @@ from .const import (
     CONF_USERNAME,
     DOMAIN,
 )
-from .coordinator import CannotConnect, InvalidAuth, validate_input
+from .coordinator import CannotConnect, InvalidAuth, validate_input  # noqa: E402
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -150,11 +155,19 @@ class ConfigFlow(BaseConfigFlow, domain=DOMAIN):  # type: ignore
                 vol.Required(CONF_TEAM_NAME): str,
                 vol.Optional(CONF_USERNAME): str,
                 vol.Optional(CONF_PASSWORD): build_password_selector(),
-                vol.Required(CONF_UPDATE_INTERVAL, default=60): build_number_selector(60, 1440, step=15, unit="min"),
+                vol.Required(CONF_UPDATE_INTERVAL, default=60): build_number_selector(
+                    60, 1440, step=15, unit="min"
+                ),
                 vol.Required(CONF_EVENT_LIMIT, default=3): build_number_selector(1, 10),
-                vol.Required(CONF_FETCH_PLAYER_INFO, default=True): build_boolean_selector(),
-                vol.Required(CONF_FETCH_COMMENTS, default=True): build_boolean_selector(),
-                vol.Optional(CONF_DYNAMIC_INTERVAL, default=False): build_boolean_selector(),
+                vol.Required(
+                    CONF_FETCH_PLAYER_INFO, default=True
+                ): build_boolean_selector(),
+                vol.Required(
+                    CONF_FETCH_COMMENTS, default=True
+                ): build_boolean_selector(),
+                vol.Optional(
+                    CONF_DYNAMIC_INTERVAL, default=False
+                ): build_boolean_selector(),
             },
         )
 
