@@ -29,7 +29,7 @@ def _parse_team_input(raw: str) -> str:
     return val
 
 
-from .const import (
+from .const import (  # noqa: E402
     CONF_DYNAMIC_INTERVAL,
     CONF_EVENT_LIMIT,
     CONF_FETCH_COMMENTS,
@@ -41,7 +41,7 @@ from .const import (
     CONF_USERNAME,
     DOMAIN,
 )
-from .coordinator import CannotConnect, InvalidAuth, validate_input
+from .coordinator import CannotConnect, InvalidAuth, validate_input  # noqa: E402
 
 _LOGGER = logging.getLogger(__name__)
 
