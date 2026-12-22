@@ -5,11 +5,12 @@ try:
     import probatio as vol
 except ImportError:
     import voluptuous as vol  # type: ignore[no-redef]
+import re
+
 from homeassistant import config_entries
 from homeassistant.config_entries import ConfigFlowResult
 from homeassistant.core import callback
 
-import re
 from .config_flow_base import (
     BaseConfigFlow,
     BaseOptionsFlow,
