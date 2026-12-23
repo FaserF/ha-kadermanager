@@ -17,6 +17,7 @@ from homeassistant.helpers.update_coordinator import (
     DataUpdateCoordinator,
     UpdateFailed,
 )
+from homeassistant.util import dt as dt_util  # noqa: F401
 
 try:
     from homeassistant.helpers.update_coordinator import (  # type: ignore[attr-defined]
