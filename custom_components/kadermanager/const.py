@@ -14,4 +14,4 @@ CONF_FORCE_UPDATE = "force_update"
 CONF_DYNAMIC_INTERVAL = "dynamic_interval"
 ATTR_DATA = "data"
 
-PLATFORMS = ["sensor", "calendar"]
+PLATFORMS = ["sensor", "calendar", "update"]
