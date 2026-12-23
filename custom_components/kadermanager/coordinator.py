@@ -265,7 +265,7 @@ async def validate_input(hass: HomeAssistant, data: dict[str, Any]) -> None:
                         raise CannotConnect("IP blocked during login")
                     else:
                         raise CannotConnect(f"Login failed with status {resp.status}")
-            except InvalidAuth, CannotConnect:
+            except (InvalidAuth, CannotConnect):
                 raise
             except Exception as e:
                 _LOGGER.error("Validation error: %s", e)

@@ -227,7 +227,7 @@ class _KadermanagerDataUpdateCoordinatorPart3Mixin:
                             min_interval = timedelta(hours=1)
                             interval_reason = f"Event '{event.get('title')}' is upcoming (starts {edt})"
 
-            except ValueError, TypeError:
+            except (ValueError, TypeError):
                 continue
 
         self.update_interval = min_interval
