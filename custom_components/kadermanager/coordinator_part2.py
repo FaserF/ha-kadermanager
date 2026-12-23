@@ -141,7 +141,7 @@ class _KadermanagerDataUpdateCoordinatorPart2Mixin:
                             "Skipping past event: %s on %s", e["title"], e["date"]
                         )
                         continue
-                except ValueError, TypeError:
+                except (ValueError, TypeError):
                     if e["date"] < today_str:
                         continue
 
@@ -245,7 +245,7 @@ class _KadermanagerDataUpdateCoordinatorPart2Mixin:
                         "Skipping past event: %s on %s", e["title"], e["date"]
                     )
                     continue
-            except ValueError, TypeError:
+            except (ValueError, TypeError):
                 if e["date"] < today_str:
                     continue
 

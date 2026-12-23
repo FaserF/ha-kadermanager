@@ -74,7 +74,7 @@ class _KadermanagerDataUpdateCoordinatorPart1Mixin:
             if "last_success" in cache:
                 try:
                     self.last_success = dt_util.parse_datetime(cache["last_success"])
-                except ValueError, TypeError:
+                except (ValueError, TypeError):
                     self.last_success = None
 
     async def _async_login(self, login_url: str) -> bool:
@@ -227,7 +227,7 @@ class _KadermanagerDataUpdateCoordinatorPart1Mixin:
                     else:
                         # Fallback: store by index string
                         enrollment_map[f"idx_{idx}"] = count
-                except ValueError, AttributeError:
+                except (ValueError, AttributeError):
                     continue
 
         events = []
@@ -441,7 +441,7 @@ class _KadermanagerDataUpdateCoordinatorPart1Mixin:
                 # Season rollover heuristic: if date is > 6 months in past, it's likely next year
                 if target_date.month < today.month - 6:
                     target_date = target_date.replace(year=today.year + 1)
-            except ValueError, IndexError:
+            except (ValueError, IndexError):
                 return None, None
 
         return target_date.strftime("%Y-%m-%d"), time_part
