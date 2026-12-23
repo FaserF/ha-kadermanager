@@ -9,7 +9,7 @@ import random
 import re
 import socket
 from datetime import datetime, timedelta
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 import aiohttp
 from bs4 import BeautifulSoup
@@ -45,11 +45,31 @@ USER_AGENTS = [
 REQUEST_TIMEOUT = aiohttp.ClientTimeout(total=30)
 ISSUE_ID_CONNECTION = "connection_error"
 
-from .coordinator import get_random_headers
+from .coordinator import get_random_headers  # noqa: E402
 
 
 class _KadermanagerDataUpdateCoordinatorPart2Mixin:
     """Mixin part 2 for KadermanagerDataUpdateCoordinator."""
+
+    if TYPE_CHECKING:
+        _async_fetch_event_details: Any
+        _async_get_url: Any
+        _async_login: Any
+        _headers: Any
+        _issue_created: Any
+        _logged_in: Any
+        _session: Any
+        data: Any
+        event_limit: Any
+        fetch_comments: Any
+        fetch_player_info: Any
+        hass: Any
+        last_success: Any
+        parse_events: Any
+        parse_general_comments: Any
+        password: Any
+        teamname: Any
+        username: Any
 
     async def _async_scrape_data(self) -> dict[str, Any]:
         """Asynchronous scraping logic."""

@@ -183,10 +183,10 @@ class BaseConfigFlow(ProgressFlowMixin, config_entries.ConfigFlow):
         is_de = self._flow_language() == "de"
         items = list(options)
         if allow_retry:
-            lbl = "ðŸ” Neue Suche" if is_de else "ðŸ” Search again"
+            lbl = "🔎 Neue Suche" if is_de else "🔎 Search again"
             items.append({"value": "__retry__", "label": lbl})
         if allow_manual:
-            lbl = "âœï¸ Manuell eingeben" if is_de else "âœï¸ Enter manually"
+            lbl = "✏️ Manuell eingeben" if is_de else "✏️ Enter manually"
             items.append({"value": "__manual__", "label": lbl})
         first_val = default or (items[0]["value"] if items else "")
         sel = _cf_helpers.build_select_selector(items, mode="list")
