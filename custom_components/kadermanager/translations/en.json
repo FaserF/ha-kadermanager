@@ -14,6 +14,15 @@
           "update_interval": "Update Interval (minutes)",
           "force_update": "Force update now (once)",
           "dynamic_interval": "Smart dynamic interval (Frequent updates during/after events, otherwise rare)"
+        },
+        "sections": {
+          "github_api": {
+            "name": "GitHub API (Optional)",
+            "description": "Optional GitHub API token for higher rate limits (5,000 req/h). If HA Sentinel is installed and connected to GitHub, it is used automatically.",
+            "data": {
+              "github_token": "GitHub Personal Access Token (optional override)"
+            }
+          }
         }
       }
     }
