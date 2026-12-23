@@ -7,7 +7,7 @@ import inspect
 import logging
 import random
 from datetime import datetime, timedelta
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 import aiohttp
 from homeassistant.helpers import issue_registry as ir
@@ -44,11 +44,25 @@ USER_AGENTS = [
 REQUEST_TIMEOUT = aiohttp.ClientTimeout(total=30)
 ISSUE_ID_CONNECTION = "connection_error"
 
-from .coordinator import CannotConnect, _async_create_issue
+from .coordinator import CannotConnect, _async_create_issue  # noqa: E402
 
 
 class _KadermanagerDataUpdateCoordinatorPart3Mixin:
     """Mixin part 3 for KadermanagerDataUpdateCoordinator."""
+
+    if TYPE_CHECKING:
+        _async_scrape_data: Any
+        _backoff_until: Any
+        _consecutive_failures: Any
+        _force_update: Any
+        _issue_created: Any
+        config_entry: Any
+        data: Any
+        hass: Any
+        last_success: Any
+        store: Any
+        teamname: Any
+        update_interval: Any
 
     async def _async_update_data(self) -> Any:
         """Fetch data from API endpoint."""

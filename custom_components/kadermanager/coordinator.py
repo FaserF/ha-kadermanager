@@ -110,12 +110,17 @@ class InvalidAuth(Exception):
     """Error to indicate there is invalid auth."""
 
 
-from .coordinator_part1 import _KadermanagerDataUpdateCoordinatorPart1Mixin
-from .coordinator_part2 import _KadermanagerDataUpdateCoordinatorPart2Mixin
-from .coordinator_part3 import _KadermanagerDataUpdateCoordinatorPart3Mixin
+from .coordinator_part1 import _KadermanagerDataUpdateCoordinatorPart1Mixin  # noqa: E402
+from .coordinator_part2 import _KadermanagerDataUpdateCoordinatorPart2Mixin  # noqa: E402
+from .coordinator_part3 import _KadermanagerDataUpdateCoordinatorPart3Mixin  # noqa: E402
 
 
-class KadermanagerDataUpdateCoordinator(_KadermanagerDataUpdateCoordinatorPart1Mixin, _KadermanagerDataUpdateCoordinatorPart2Mixin, _KadermanagerDataUpdateCoordinatorPart3Mixin, DataUpdateCoordinator):
+class KadermanagerDataUpdateCoordinator(
+    _KadermanagerDataUpdateCoordinatorPart1Mixin,
+    _KadermanagerDataUpdateCoordinatorPart2Mixin,
+    _KadermanagerDataUpdateCoordinatorPart3Mixin,
+    DataUpdateCoordinator,
+):
     """Class to manage fetching Kadermanager data."""
 
     config_entry: config_entries.ConfigEntry
@@ -168,21 +173,6 @@ class KadermanagerDataUpdateCoordinator(_KadermanagerDataUpdateCoordinatorPart1M
             name=f"Kadermanager {self.teamname}",
             update_interval=update_interval,
         )
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 async def validate_input(hass: HomeAssistant, data: dict[str, Any]) -> None:

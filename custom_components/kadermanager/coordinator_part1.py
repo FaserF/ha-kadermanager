@@ -8,7 +8,7 @@ import logging
 import random
 import re
 from datetime import datetime, timedelta
-from typing import Any
+from typing import TYPE_CHECKING, Any
 from urllib.parse import urljoin
 
 import aiohttp
@@ -41,11 +41,23 @@ USER_AGENTS = [
 REQUEST_TIMEOUT = aiohttp.ClientTimeout(total=30)
 ISSUE_ID_CONNECTION = "connection_error"
 
-from .coordinator import CannotConnect
+from .coordinator import CannotConnect  # noqa: E402
 
 
 class _KadermanagerDataUpdateCoordinatorPart1Mixin:
     """Mixin part 1 for KadermanagerDataUpdateCoordinator."""
+
+    if TYPE_CHECKING:
+        _logged_in: Any
+        _session: Any
+        data: Any
+        fetch_comments: Any
+        fetch_player_info: Any
+        last_success: Any
+        password: Any
+        store: Any
+        teamname: Any
+        username: Any
 
     async def async_close(self) -> None:
         """Close the session."""
