@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "domain": "kadermanager",
+  "integration_name": "Kadermanager",
+  "panel": {
+    "element": "kadermanager-panel",
+    "entry": "custom_components/kadermanager/static/panel/kadermanager-panel.js",
+    "title": "Kadermanager"
+  },
+  "config_entries": [
+    {
+      "entry_id": "kadermanager_demo_entry",
+      "domain": "kadermanager",
+      "title": "Kadermanager (Demo)",
+      "state": "loaded",
+      "supports_options": true
+    }
+  ],
+  "devices": [
+    {
+      "id": "kadermanager_demo_device",
+      "name": "Kadermanager Hub",
+      "manufacturer": "FaserF",
+      "model": "Kadermanager",
+      "sw_version": "1.0.0",
+      "identifiers": [["kadermanager", "demo"]]
+    }
+  ],
+  "entities": [
+    {
+      "entity_id": "sensor.kadermanager_status",
+      "platform": "kadermanager",
+      "device_id": "kadermanager_demo_device",
+      "config_entry_id": "kadermanager_demo_entry",
+      "name": "Status",
+      "original_name": "Status",
+      "disabled_by": null
+    },
+    {
+      "entity_id": "switch.kadermanager_enabled",
+      "platform": "kadermanager",
+      "device_id": "kadermanager_demo_device",
+      "config_entry_id": "kadermanager_demo_entry",
+      "name": "Enabled",
+      "original_name": "Enabled",
+      "disabled_by": null
+    }
+  ],
+  "states": {
+    "sensor.kadermanager_status": {
+      "entity_id": "sensor.kadermanager_status",
+      "state": "Connected",
+      "attributes": { "friendly_name": "Status" },
+      "last_changed": "2026-12-21T10:00:00+00:00",
+      "last_updated": "2026-12-21T10:00:00+00:00"
+    },
+    "switch.kadermanager_enabled": {
+      "entity_id": "switch.kadermanager_enabled",
+      "state": "on",
+      "attributes": { "friendly_name": "Enabled" },
+      "last_changed": "2026-12-21T10:00:00+00:00",
+      "last_updated": "2026-12-21T10:00:00+00:00"
+    }
+  },
+  "options_flow": {
+    "flow_id": "kadermanager_demo_flow",
+    "type": "form",
+    "step_id": "init",
+    "data_schema": [
+      { "name": "scan_interval", "type": "integer", "default": 30, "description": { "suggested_value": 30 } }
+    ]
+  },
+  "translations": {},
+  "ws_responses": {},
+  "scenarios": {
+    "default": { "label": "Normal Operation", "states": {} },
+    "attention": {
+      "label": "Warning State",
+      "states": {
+        "sensor.kadermanager_status": { "state": "Degraded", "attributes": { "friendly_name": "Status" } }
+      }
+    }
+  }
+}
