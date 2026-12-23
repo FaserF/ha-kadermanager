@@ -59,8 +59,9 @@ for _sym in _cf_helpers.__all__:
 _LOGGER = logging.getLogger(__name__)
 type NextStep = Callable[[], Any]
 if TYPE_CHECKING:
-    from .config_flow_helpers import *  # noqa: F403
     from homeassistant.config_entries import OptionsFlow as _OPTIONS_FLOW_BASE
+
+    from .config_flow_helpers import *  # noqa: F403
 else:
     _OPTIONS_FLOW_BASE = getattr(
         config_entries, "OptionsFlowWithReload", config_entries.OptionsFlow
