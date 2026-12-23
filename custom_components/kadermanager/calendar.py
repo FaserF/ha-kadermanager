@@ -20,7 +20,7 @@ async def async_setup_entry(
 ) -> None:
     """Set up the Kadermanager calendar platform."""
     coordinator: KadermanagerDataUpdateCoordinator = hass.data[DOMAIN][entry.entry_id]
-    async_add_entities([KadermanagerCalendar(coordinator, entry)], True)
+    async_add_entities([KadermanagerCalendar(coordinator, entry)], False)
 
 
 class KadermanagerCalendar(CoordinatorEntity, CalendarEntity):
