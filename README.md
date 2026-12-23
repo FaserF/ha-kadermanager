@@ -70,6 +70,8 @@ HA Kadermanager integration, to view Kadermanager events (`v1.6.2-dev0`)
 | `update_interval` | `config:user, options:init` | `string/auto` | Update Interval (minutes) |
 | `dynamic_interval` | `config:user, options:init` | `string/auto` | Smart dynamic interval (Frequent updates during/after events, otherwise rare) |
 | `privacy_accepted` | `config:privacy` | `string/auto` | I understand and accept this data processing |
+| `sentinel_issues_opt_in` | `config:privacy` | `string/auto` | Optional: Share redacted error & diagnostic reports via HA Sentinel |
+| `sentinel_analytics_opt_in` | `config:privacy` | `string/auto` | Optional: Share anonymous usage counters via HA Sentinel |
 | `force_update` | `options:init` | `option` | Force update now (once) |
 
 ## 🔗 Automatic FaserF Ecosystem Connectors
