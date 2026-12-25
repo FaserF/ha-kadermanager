@@ -1,14 +1,14 @@
 <!-- readme:header-start -->
 <!-- ha-marketplace:exclude-start -->
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=03a9f4&height=200&section=header&text=Kadermanager&fontSize=44&fontColor=ffffff&fontAlignY=40&desc=HA%20Kadermanager%20integration%2C%20to%20view%20Kadermanager%20events&descAlignY=68&descSize=18" alt="Kadermanager Banner" width="100%">
+  <img src="https://opengraph.githubassets.com/1/FaserF/ha-kadermanager" alt="Kadermanager Banner" width="100%">
 </p>
 <!-- ha-marketplace:exclude-end -->
 
 # Kadermanager
 
 <!-- ha-marketplace:exclude-start -->
-[![CI](https://github.com/FaserF/ha-kadermanager/actions/workflows/ci.yml/badge.svg)](https://github.com/FaserF/ha-kadermanager/actions/workflows/ci.yml)
+[![CI](https://img.shields.io/github/actions/workflow/status/FaserF/ha-kadermanager/ci.yml?label=CI&style=flat-square)](https://github.com/FaserF/ha-kadermanager/actions/workflows/ci.yml)
 [![Downloads (Current release)](https://img.shields.io/github/downloads/FaserF/ha-kadermanager/latest/kadermanager.zip?label=Downloads%20(Current%20release)&style=flat-square)](https://github.com/FaserF/ha-kadermanager/releases)
 [![GitHub Release](https://img.shields.io/github/v/release/FaserF/ha-kadermanager?style=flat-square)](https://github.com/FaserF/ha-kadermanager/releases)
 [![License](https://img.shields.io/github/license/FaserF/ha-kadermanager.svg?style=flat-square)](LICENSE)
@@ -21,10 +21,7 @@ HA Kadermanager integration, to view Kadermanager events
 
 ## 🧭 Quick Links
 
-| | | | |
-| :--- | :--- | :--- | :--- |
-| [📖 Docs](https://faserf.github.io/ha-kadermanager/) | [✨ Features](#-features) | [📦 Installation](#-installation) | [🐛 Issues](https://github.com/FaserF/ha-kadermanager/issues) |
-| [🏠 All HA Projects](https://fabiseitz.de/ha) | [🤝 Contributing](#-contributing) | [❤️ Support](#-support-this-project) | [📄 License](#-license) |
+[📖 Docs](https://faserf.github.io/ha-kadermanager/) · [✨ Features](#-features) · [📦 Installation](#-installation) · [🐛 Issues](https://github.com/FaserF/ha-kadermanager/issues) · [🏠 All HA Projects](https://fabiseitz.de/ha) · [🤝 Contributing](#-contributing) · [❤️ Support](#-support-this-project) · [📄 License](#-license)
 <!-- readme:header-end -->
 
 <!-- readme:docs-start -->
