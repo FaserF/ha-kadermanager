@@ -412,17 +412,18 @@ class _KadermanagerDataUpdateCoordinatorPart1Mixin:
             }
 
             try:
+                explicit_year = False
                 if "." in day_str:
                     # Format: 10.04. or 10.04.2026
                     d_parts = day_str.split(".")
                     if len(d_parts) >= 2:
                         day = d_parts[0].zfill(2)
                         month = d_parts[1].zfill(2)
-                        year = (
-                            d_parts[2]
-                            if len(d_parts) > 2 and len(d_parts[2]) == 4
-                            else str(today.year)
-                        )
+                        if len(d_parts) > 2 and len(d_parts[2]) == 4:
+                            year = d_parts[2]
+                            explicit_year = True
+                        else:
+                            year = str(today.year)
                         target_date = datetime.strptime(
                             f"{day}.{month}.{year}", "%d.%m.%Y"
                         )
@@ -438,9 +439,13 @@ class _KadermanagerDataUpdateCoordinatorPart1Mixin:
                     else:
                         raise ValueError("Unknown format")
 
-                # Season rollover heuristic: if date is > 6 months in past, it's likely next year
-                if target_date.month < today.month - 6:
-                    target_date = target_date.replace(year=today.year + 1)
+                # Year rollover heuristic: only adjust dates without an explicit 4-digit year
+                if not explicit_year:
+                    delta_days = (target_date.date() - today).days
+                    if delta_days < -180:
+                        target_date = target_date.replace(year=today.year + 1)
+                    elif delta_days > 180:
+                        target_date = target_date.replace(year=today.year - 1)
             except (ValueError, IndexError):
                 return None, None
 
