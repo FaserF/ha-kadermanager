@@ -6,6 +6,7 @@ from homeassistant import config_entries, core
 from .const import DOMAIN, PLATFORMS
 from .coordinator import KadermanagerDataUpdateCoordinator
 from .frontend import async_setup_frontend
+from .pii_migration import async_sanitize_entry_and_registry
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -15,6 +16,7 @@ async def async_setup_entry(
 ) -> Any:
     """Set up platform from a ConfigEntry."""
     hass.data.setdefault(DOMAIN, {})
+    await async_sanitize_entry_and_registry(hass, entry, "Kadermanager")
 
     coordinator = KadermanagerDataUpdateCoordinator(hass, entry)
     await coordinator.async_load_cache()

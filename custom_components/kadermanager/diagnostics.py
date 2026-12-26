@@ -23,7 +23,8 @@ from .const import (
 from .coordinator import KadermanagerDataUpdateCoordinator
 
 # Fields to strip from diagnostic output before handing to the user
-TO_REDACT = {CONF_USERNAME, CONF_PASSWORD, "password", "username", "email"}
+TO_REDACT = {CONF_USERNAME, CONF_PASSWORD, "password", "username", "email", "title"}
+ISSUE_KEYS_TO_REDACT = {CONF_USERNAME, CONF_PASSWORD, "password", "username", "email"}
 
 
 def _summarise_events(events: list[dict[str, Any]]) -> dict[str, Any]:
