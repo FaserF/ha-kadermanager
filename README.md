@@ -1,50 +1,44 @@
 <!-- readme:header-start -->
 <!-- ha-marketplace:exclude-start -->
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=03a9f4&height=200&section=header&text=Kadermanager&fontSize=44&fontColor=ffffff&fontAlignY=40&desc=HA%20Kadermanager%20integration%2C%20to%20view%20Kadermanager%20events&descAlignY=68&descSize=18" alt="Kadermanager Banner" width="100%">
+  <img src="https://opengraph.githubassets.com/1/FaserF/ha-kadermanager" alt="Kadermanager Banner" width="100%">
 </p>
 <!-- ha-marketplace:exclude-end -->
 
 # Kadermanager
 
 <!-- ha-marketplace:exclude-start -->
-[![CI](https://github.com/FaserF/ha-kadermanager/actions/workflows/ci.yml/badge.svg)](https://github.com/FaserF/ha-kadermanager/actions/workflows/ci.yml)
-[![Downloads (Current release)](https://img.shields.io/github/downloads/FaserF/ha-kadermanager/latest/kadermanager.zip?label=Downloads%20(Current%20release)&style=flat-square)](https://github.com/FaserF/ha-kadermanager/releases)
+[![CI](https://img.shields.io/github/actions/workflow/status/FaserF/ha-kadermanager/ci.yml?label=CI&style=flat-square)](https://github.com/FaserF/ha-kadermanager/actions/workflows/ci.yml)
+[![Downloads](https://img.shields.io/github/downloads/FaserF/ha-kadermanager/latest/kadermanager.zip?label=Downloads&style=flat-square)](https://github.com/FaserF/ha-kadermanager/releases)
 [![GitHub Release](https://img.shields.io/github/v/release/FaserF/ha-kadermanager?style=flat-square)](https://github.com/FaserF/ha-kadermanager/releases)
-[![License](https://img.shields.io/github/license/FaserF/ha-kadermanager.svg?style=flat-square)](LICENSE)
-[![Home Assistant Marketplace (fka HACS)](https://img.shields.io/badge/HA-Marketplace-blue.svg?style=flat-square)](https://my.home-assistant.io/redirect/marketplace_repository/?repository=FaserF/ha-kadermanager&category=integration)
+[![License](https://img.shields.io/github/license/FaserF/ha-kadermanager?style=flat-square)](LICENSE)
+[![Home Assistant Marketplace](https://img.shields.io/badge/HA-Marketplace-blue?style=flat-square)](https://my.home-assistant.io/redirect/marketplace_repository/?repository=FaserF/ha-kadermanager&category=integration)
 [![Add to Home Assistant](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=kadermanager)
-[![Documentation](https://img.shields.io/badge/docs-Astro_Starlight-blue.svg?style=flat-square)](https://faserf.github.io/ha-kadermanager/)
+[![Documentation](https://img.shields.io/badge/docs-Documentation-blue?style=flat-square)](https://faserf.github.io/ha-kadermanager/)
 <!-- ha-marketplace:exclude-end -->
 
 HA Kadermanager integration, to view Kadermanager events
 
 ## 🧭 Quick Links
 
-| | | | |
-| :--- | :--- | :--- | :--- |
-| [📖 Docs](https://faserf.github.io/ha-kadermanager/) | [✨ Features](#-features) | [📦 Installation](#-installation) | [🐛 Issues](https://github.com/FaserF/ha-kadermanager/issues) |
-| [🏠 All HA Projects](https://fabiseitz.de/ha) | [🤝 Contributing](#-contributing) | [❤️ Support](#-support-this-project) | [📄 License](#-license) |
+[📖 Docs](https://faserf.github.io/ha-kadermanager/) · [🚀 Quickstart](#-quickstart) · [📦 Installation](#-installation) · [🐛 Issues](https://github.com/FaserF/ha-kadermanager/issues) · [🏠 All HA Projects](https://fabiseitz.de/ha) · [🤝 Contributing](#-contributing) · [❤️ Support](#-support-this-project) · [📄 License](#-license)
 <!-- readme:header-end -->
 
 <!-- readme:docs-start -->
 ## 📖 Website, Live Demo & Documentation
 
-> Explore the website & interactive documentation at **[https://faserf.github.io/ha-kadermanager/](https://faserf.github.io/ha-kadermanager/)** — featuring full-text search, dark/light mode, configuration guides, and FAQ.
+> Explore the documentation at **[https://faserf.github.io/ha-kadermanager/](https://faserf.github.io/ha-kadermanager/)** — configuration guides, usage examples, and troubleshooting.
 
 [🛡️ Security](https://faserf.github.io/ha-kadermanager/security/)
 <!-- readme:docs-end -->
 
 <!-- readme:auto-start -->
 
-## 🏗️ Architecture Overview
+## 🏗️ Overview
 
-HA Kadermanager integration, to view Kadermanager events (`v1.6.2-dev0`)
+HA Kadermanager integration, to view Kadermanager events
 
-- **Type:** `ha-integration`
-- **Repository:** `https://github.com/FaserF/ha-kadermanager`
-- **HA Domain:** `kadermanager` (`cloud_polling`)
-- **Detected CLI Flags:** 3 option(s)
+- **Home Assistant Domain:** `kadermanager` (`cloud_polling`)
 
 ## 📋 Prerequisites
 
@@ -53,7 +47,7 @@ HA Kadermanager integration, to view Kadermanager events (`v1.6.2-dev0`)
 
 ## 🚀 Quickstart
 
-1. Install via **Home Assistant Marketplace (fka HACS)** or copy `custom_components/kadermanager` into your HA `/config/custom_components/`.
+1. Install via **Home Assistant Marketplace** or copy `custom_components/kadermanager` into your HA `/config/custom_components/`.
 2. Restart Home Assistant.
 3. Go to **Settings → Devices & Services → Add Integration** and select **Kadermanager**.
 
@@ -74,9 +68,9 @@ HA Kadermanager integration, to view Kadermanager events (`v1.6.2-dev0`)
 | `sentinel_analytics_opt_in` | `config:privacy` | `string/auto` | Optional: Share anonymous usage counters via HA Sentinel |
 | `force_update` | `options:init` | `option` | Force update now (once) |
 
-## 🔗 Automatic FaserF Ecosystem Connectors
+## 🔌 Integrations & Protocols
 
-| Connector | Protocol | Integration |
+| Integration | Protocol | Description |
 | :--- | :--- | :--- |
 | **Home Assistant Supervisor / Core** | `native` | Standardized `faserf-ha-templates` / `faserf-addon-sdk` lifecycle & repairs |
 
@@ -124,19 +118,11 @@ More sponsorship options: [https://github.com/sponsors/FaserF](https://github.co
 <!-- readme:support-end -->
 
 <!-- readme:footer-start -->
-## 🤖 Autonomous Agent Commands
-
-Interact with `faserf-hermes-agent[bot]` in issues and pull requests:
-
-- `@faserf-hermes-agent review` — Request an on-demand automated code review.
-- `@faserf-hermes-agent resolve` — Request autonomous investigation and bugfix PR generation.
-- `@faserf-hermes-agent help` — Display supported commands and capabilities.
-
 ## 🤝 Contributing
 
 Contributions, issues, and feature requests are welcome via the [issues page](https://github.com/FaserF/ha-kadermanager/issues).
 
 ## 📄 License
 
-Distributed under the [MIT License](LICENSE).
+Distributed under the [Apache-2.0 License](LICENSE).
 <!-- readme:footer-end -->
