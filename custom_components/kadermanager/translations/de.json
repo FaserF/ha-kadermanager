@@ -21,8 +21,22 @@
             "description": "Optionaler GitHub-API-Token für höhere Limits (5.000 Anfr./h). Wenn HA Sentinel installiert und mit GitHub verbunden ist, wird es automatisch genutzt.",
             "data": {
               "github_token": "GitHub Personal Access Token (optionales Override)"
+            },
+            "data_description": {
+              "github_token": "Optionales GitHub-Token zur Erhöhung des API-Rate-Limits für Update-Prüfungen."
             }
           }
+        },
+        "data_description": {
+          "teamname": "Exakter Teamname bzw. Slug aus deiner Kadermanager-URL.",
+          "username": "E-Mail-Adresse für die Anmeldung bei Kadermanager.",
+          "password": "Passwort deines Kadermanager-Kontos.",
+          "event_limit": "Maximale Anzahl abgerufener Termine pro Aktualisierung.",
+          "fetch_player_info": "Teilnehmer-, Absagen- und Kaderdetails abrufen (zusätzliche Anfragen).",
+          "fetch_comments": "Kommentare zu Terminen abrufen (zusätzliche Anfragen).",
+          "update_interval": "Basis-Abrufintervall in Minuten.",
+          "force_update": "Erzwingt nach dem Speichern einmalig eine sofortige Aktualisierung.",
+          "dynamic_interval": "Während und nach Terminen häufiger abfragen, sonst seltener."
         }
       }
     }
@@ -42,7 +56,17 @@
           "update_interval": "Aktualisierungsintervall (Minuten)",
           "dynamic_interval": "Smartes Intervall (Häufige Updates während/nach Events, sonst selten)"
         },
-        "title": "Kadermanager einrichten"
+        "title": "Kadermanager einrichten",
+        "data_description": {
+          "teamname": "Exakter Teamname bzw. Slug aus deiner Kadermanager-URL.",
+          "username": "E-Mail-Adresse für die Anmeldung bei Kadermanager.",
+          "password": "Passwort deines Kadermanager-Kontos.",
+          "event_limit": "Maximale Anzahl abgerufener Termine pro Aktualisierung.",
+          "fetch_player_info": "Teilnehmer-, Absagen- und Kaderdetails abrufen (zusätzliche Anfragen).",
+          "fetch_comments": "Kommentare zu Terminen abrufen (zusätzliche Anfragen).",
+          "update_interval": "Basis-Abrufintervall in Minuten.",
+          "dynamic_interval": "Während und nach Terminen häufiger abfragen, sonst seltener."
+        }
       },
       "privacy": {
         "title": "Datenverarbeitung & Datenschutz",
@@ -51,6 +75,11 @@
           "privacy_accepted": "Ich habe die Datenverarbeitung verstanden und akzeptiere sie",
           "sentinel_issues_opt_in": "Optional: Geschwärzte Fehler- & Diagnoseberichte über HA Sentinel teilen",
           "sentinel_analytics_opt_in": "Optional: Anonyme Nutzungszähler über HA Sentinel teilen"
+        },
+        "data_description": {
+          "privacy_accepted": "Bestätige, dass du verstehst, wie diese Integration Daten lokal und mit dem konfigurierten Dienst verarbeitet.",
+          "sentinel_issues_opt_in": "Optional: sendet bereinigte Fehler- und Diagnoseberichte an HA Sentinel, um Bugs früh zu erkennen.",
+          "sentinel_analytics_opt_in": "Optional: sendet anonyme, aggregierte Nutzungszähler an HA Sentinel (ohne personenbezogene Daten)."
         }
       }
     },

@@ -21,8 +21,22 @@
             "description": "Optional GitHub API token for higher rate limits (5,000 req/h). If HA Sentinel is installed and connected to GitHub, it is used automatically.",
             "data": {
               "github_token": "GitHub Personal Access Token (optional override)"
+            },
+            "data_description": {
+              "github_token": "Optional GitHub token to raise API rate limits for integration self-update checks."
             }
           }
+        },
+        "data_description": {
+          "teamname": "Exact team name or slug from your Kadermanager URL.",
+          "username": "Email address used to sign in to Kadermanager.",
+          "password": "Password for your Kadermanager account (leave unchanged to keep current).",
+          "event_limit": "Maximum number of upcoming events to fetch per poll.",
+          "fetch_player_info": "Include attendee, decline, and roster details (extra requests).",
+          "fetch_comments": "Fetch event comment threads (extra requests).",
+          "update_interval": "Base polling interval in minutes.",
+          "force_update": "Trigger an immediate refresh once after saving options.",
+          "dynamic_interval": "Poll more frequently around active events and less often otherwise."
         }
       }
     }
@@ -42,7 +56,17 @@
           "update_interval": "Update Interval (minutes)",
           "dynamic_interval": "Smart dynamic interval (Frequent updates during/after events, otherwise rare)"
         },
-        "title": "Set up Kadermanager"
+        "title": "Set up Kadermanager",
+        "data_description": {
+          "teamname": "Exact team name or slug from your Kadermanager URL.",
+          "username": "Email address used to sign in to Kadermanager.",
+          "password": "Password for your Kadermanager account.",
+          "event_limit": "Maximum number of upcoming events to fetch per poll.",
+          "fetch_player_info": "Include attendee, decline, and roster details (extra requests).",
+          "fetch_comments": "Fetch event comment threads (extra requests).",
+          "update_interval": "Base polling interval in minutes.",
+          "dynamic_interval": "Poll more frequently around active events and less often otherwise."
+        }
       },
       "privacy": {
         "title": "Data Processing & Privacy",
@@ -51,6 +75,11 @@
           "privacy_accepted": "I understand and accept this data processing",
           "sentinel_issues_opt_in": "Optional: Share redacted error & diagnostic reports via HA Sentinel",
           "sentinel_analytics_opt_in": "Optional: Share anonymous usage counters via HA Sentinel"
+        },
+        "data_description": {
+          "privacy_accepted": "Confirm that you understand how this integration processes data locally and with the configured upstream service.",
+          "sentinel_issues_opt_in": "Optional: send redacted diagnostics and error reports to HA Sentinel to help detect bugs early.",
+          "sentinel_analytics_opt_in": "Optional: send anonymous, aggregated usage counters to HA Sentinel (no personal data)."
         }
       }
     },
