@@ -441,7 +441,7 @@ class _KadermanagerDataUpdateCoordinatorPart1Mixin:
 
                 # Year rollover heuristic: only adjust dates without an explicit 4-digit year
                 if not explicit_year:
-                    delta_days = (target_date.date() - today).days
+                    delta_days: int = (target_date.date() - today).days
                     if delta_days < -180:
                         target_date = target_date.replace(year=today.year + 1)
                     elif delta_days > 180:
